@@ -1,4 +1,4 @@
-FROM php:8.1-fpm-buster
+FROM php:8.4-fpm-bullseye
 
 RUN echo "Acquire::http::Pipeline-Depth 0;" > /etc/apt/apt.conf.d/privet && echo "Acquire::http::No-Cache true;" >> /etc/apt/apt.conf.d/privet && echo "Acquire::BrokenProxy    true;" >> /etc/apt/apt.conf.d/privet
 
@@ -24,6 +24,9 @@ RUN apt-get -qq install -y \
     && docker-php-ext-install -j$(nproc) intl xsl gd zip pdo_mysql opcache soap bcmath sockets exif
 
 RUN docker-php-ext-install mysqli
+RUN apt-get update && apt-get install -y libssl-dev \
+    && docker-php-ext-install ftp
+
 
 # Configuring php.ini
 RUN apt-get install -y vim \
@@ -48,7 +51,7 @@ RUN echo "realpath_cache_ttl=7200" > /usr/local/etc/php/conf.d/realpath_cache_tt
 
 # Install Composer
 #RUN cd /usr/src && curl -sS http://getcomposer.org/installer | php
-RUN cd /usr/src && curl https://getcomposer.org/download/2.2.6/composer.phar --output composer.phar | php
+RUN cd /usr/src && curl https://getcomposer.org/download/2.8.2/composer.phar --output composer.phar | php
 RUN cd /usr/src && mv composer.phar /usr/bin/composer
 
 # Configure MailHog

@@ -76,14 +76,16 @@ services:
 #            - "15672:15672"
 #            - "5672:5672"
 
-    elasticsearch:
-        image: elasticsearch:7.17.12
-        container_name: elasticsearch
+    opensearch:
+        image: opensearchproject/opensearch:2.0.0
+        container_name: opensearch
         ports:
-            - "9200:9200"
-            - "9300:9300"
+        - "9200:9200"
+        - "9600:9600"   # for performance analyzer
         environment:
-            "discovery.type": "single-node"
+        - discovery.type=single-node
+        - plugins.security.disabled=true
+
 
     #blackfire:
     #    container_name: blackfire

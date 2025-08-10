@@ -69,7 +69,7 @@ Magento 2.4.6-p2 Docker Setup:
 			composer config -g http-basic.repo.magento.com $MAGENTO_PUBLIC_KEY $MAGENTO_PRIVATE_KEY
 
 			Example
-			composer config -g http-basic.repo.magento.com 0ff912c89b6b970e417526cf75077be2 c70c62bbd23387504ca76a0e20be5091
+			
 
 			1. composer create-project --repository-url=https://repo.magento.com/ magento/project-community-edition=2.4.6 .
           		    * enter your Magento authentication keys
@@ -94,7 +94,28 @@ Magento 2.4.6-p2 Docker Setup:
                         --search-engine=elasticsearch7 \
                         --elasticsearch-host=elasticsearch \
                         --elasticsearch-index-prefix=magento246 \
-                        --elasticsearch-port=9200         
+                        --elasticsearch-port=9200      
+
+     php bin/magento setup:install \
+    --base-url=http://magento246.loc/ \
+    --db-host=mariadb \
+    --db-name=magento246 \
+    --db-user=root \
+    --db-password=root \
+    --admin-firstname=admin \
+    --admin-lastname=admin \
+    --admin-email=admin@admin.com \
+    --admin-user=admin \
+    --admin-password=admin123 \
+    --language=en_US \
+    --currency=USD \
+    --timezone=America/Chicago \
+    --use-rewrites=1 \
+    --search-engine=opensearch \
+    --opensearch-host=opensearch \
+    --opensearch-index-prefix=magento246 \
+    --opensearch-port=9200
+   
                            
                  3. Cross check if ES is configured, if not update the below setting in app/etc/env.php:
                              
